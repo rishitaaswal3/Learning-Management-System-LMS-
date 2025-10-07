@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LMS Dashboard - Instructor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style></style>
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <!-- Find this section in instructor.html and replace it: -->
+<div class="col-md-2">
+  <div class="sidebar d-flex flex-column">
+    <h4 class="text-white mt-3 ms-3"><i class="bi bi-mortarboard"></i> LMS</h4>
+    <a href="#" class="active" data-section="dashboard"><i class="bi bi-house"></i> Dashboard</a>
+    <a href="#" data-section="courses"><i class="bi bi-book"></i> My Courses</a>
+    <a href="#" data-section="assignments"><i class="bi bi-pencil-square"></i> Assignments</a>
+    <a href="#" data-section="settings"><i class="bi bi-gear"></i> Settings</a>
+    <a href="#" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    <a href="contact.html" class="btn btn-outline-primary mt-3 mx-3"><i class="bi bi-envelope"></i> Contact Admin</a>
+  </div>
+</div>
+<!-- In instructor.html, find the sidebar and update it like this: -->
+
+    <!-- Main Content -->
+    <div class="col-md-10 content">
+      <!-- Dashboard Section -->
+      <div id="dashboard" class="section active">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2><i class="bi bi-person-badge"></i> Welcome, <span id="userName">Instructor</span></h2>
+          <div class="text-end">
+            <span class="badge bg-primary me-2">Instructor</span>
+            <span class="badge bg-info">Online</span>
+          </div>
+        </div>
+
+        <!-- Stats and Quick Access -->
+        <div class="row mb-4">
+          <div class="col-md-4">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5><i class="bi bi-calendar-check"></i> Upcoming Deadlines</h5>
+                <div id="upcomingDeadlines">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5><i class="bi bi-person-check"></i> Pending Reviews</h5>
+                <div id="pendingReviews">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card shadow-sm">
+              <div class="card-body d-flex justify-content-between align-items-start">
+                <h5 class="mb-0"><i class="bi bi-broadcast"></i> Next Live Class</h5>
+                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#scheduleClassModal">
+                  <i class="bi bi-plus-circle"></i> Schedule
+                </button>
+              </div>
+              <div class="px-3 pb-3">
+                <div id="nextClass">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Announcement Form -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-megaphone"></i> Post Announcement to Students</h5>
+            <form id="announcementForm">
+              <div class="mb-2">
+                <label for="announcementTitle" class="form-label">Title</label>
+                <input type="text" class="form-control" id="announcementTitle" required />
+              </div>
+              <div class="mb-2">
+                <label for="announcementContent" class="form-label">Content</label>
+                <textarea class="form-control" id="announcementContent" rows="2" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Post Announcement</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Quick Course Access -->
+        <h4 class="mb-3"><i class="bi bi-book"></i> My Courses</h4>
+        <div id="quickCourses" class="row">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <h4 class="mt-4 mb-3"><i class="bi bi-activity"></i> Recent Activity</h4>
+        <div id="recentActivity" class="list-group">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Courses Section -->
+      <div id="courses" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-book"></i> My Courses</h3>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="input-group w-50">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" id="courseSearch" placeholder="Search courses...">
+          </div>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createCourseModal">
+            <i class="bi bi-plus-circle"></i> Create Course
+          </button>
+        </div>
+        
+        <div id="coursesList" class="row">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Assignments Section -->
+      <div id="assignments" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-pencil-square"></i> Assignments</h3>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="text" class="form-control" id="assignmentSearch" placeholder="Search assignments...">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <select class="form-select" id="assignmentFilter">
+              <option value="all">All Assignments</option>
+              <option value="pending">Pending Reviews</option>
+              <option value="graded">Graded</option>
+              <option value="upcoming">Upcoming</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#createAssignmentModal">
+              <i class="bi bi-plus-circle"></i> Create
+            </button>
+          </div>
+        </div>
+        <div id="assignmentsList">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Settings Section -->
+      <div id="settings" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-gear"></i> Settings</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5>Profile Settings</h5>
+                <form id="profileForm">
+                  <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="profileEmail">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Change Password</label>
+                    <input type="password" class="form-control mb-2" id="currentPassword" placeholder="Current Password">
+                    <input type="password" class="form-control mb-2" id="newPassword" placeholder="New Password">
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm New Password">
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5>Notification Settings</h5>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                  <label class="form-check-label">Email Notifications</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="assignmentReminders" checked>
+                  <label class="form-check-label">Assignment Reminders</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="courseUpdates" checked>
+                  <label class="form-check-label">Course Updates</label>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="forumNotifications" checked>
+                  <label class="form-check-label">Forum Notifications</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Section Removed -->
+      <!--
+      <div id="calendarSection" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-calendar3"></i> Calendar</h3>
+        <div id="instructorCalendar"></div>
+      </div>
+      -->
+      <!-- End Calendar Section Removed -->
+
+    </div>
+  </div>
+</div>
+
+<!-- Create Course Modal -->
+<div class="modal fade" id="createCourseModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Create New Course</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="createCourseForm">
+          <div class="mb-3">
+            <label class="form-label">Course Title</label>
+            <input type="text" class="form-control" id="courseTitle" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="courseDescription" rows="3" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="courseStartDate">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="courseCategory">
+              <option value="programming">Programming</option>
+              <option value="design">Design</option>
+              <option value="business">Business</option>
+              <option value="science">Science</option>
+              <option value="mathematics">Mathematics</option>
+              <option value="language">Language</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Video Links (one per line)</label>
+            <textarea class="form-control" id="courseVideos" rows="2" placeholder="Paste video URLs, one per line"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Upload Lecture Videos</label>
+            <input type="file" class="form-control" id="courseVideoFiles" multiple accept=".mp4,.webm,.avi,.mov">
+            <div class="form-text">You can upload up to 5 videos per course. Supported formats: mp4, webm, avi, mov.</div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveCourseBtn">Create Course</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Schedule Live Class Modal -->
+<div class="modal fade" id="scheduleClassModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Schedule Live Class</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="scheduleClassForm">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" id="classTitle" required>
+          </div>
+          <div class="row">
+            <div class="col-7 mb-3">
+              <label class="form-label">Date</label>
+              <input type="date" class="form-control" id="classDate" required>
+            </div>
+            <div class="col-5 mb-3">
+              <label class="form-label">Time</label>
+              <input type="time" class="form-control" id="classTime" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Course</label>
+            <select class="form-select" id="classCourse" required>
+              <!-- options populated dynamically -->
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Platform</label>
+            <input type="text" class="form-control" id="classPlatform" placeholder="Zoom, Meet, Teams...">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Join Link</label>
+            <input type="url" class="form-control" id="classLink" placeholder="https://...">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="classDescription" rows="2"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveClassBtn">Schedule</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+<!-- Create Assignment Modal -->
+<div class="modal fade" id="createAssignmentModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Create New Assignment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="createAssignmentForm">
+          <div class="mb-3">
+            <label class="form-label">Assignment Title</label>
+            <input type="text" class="form-control" id="assignmentTitle" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Course</label>
+            <select class="form-select" id="assignmentCourse" required>
+              <!-- Course options will be populated dynamically -->
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Related Lecture/Video</label>
+            <select class="form-select" id="assignmentLectureVideo">
+              <option value="">-- Select a lecture/video (optional) --</option>
+              <!-- Options will be populated dynamically -->
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="assignmentDescription" rows="3" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Due Date</label>
+            <input type="date" class="form-control" id="assignmentDueDate" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Points</label>
+            <input type="number" class="form-control" id="assignmentPoints" min="1" value="100">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Resource Files (PDF, DOCX, etc.)</label>
+            <input type="file" class="form-control" id="assignmentFiles" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.jpg,.png,.jpeg,.mp4,.avi,.mov">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveAssignmentBtn">Create Assignment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Review Assignment Modal -->
+<div class="modal fade" id="reviewAssignmentModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Review Submission</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <h6>Assignment</h6>
+          <p id="reviewAssignmentTitle" class="fw-bold"></p>
+        </div>
+        <div class="mb-3">
+          <h6>Student</h6>
+          <p id="reviewStudentName"></p>
+        </div>
+        <div class="mb-3">
+          <h6>Submission Date</h6>
+          <p id="reviewSubmissionDate"></p>
+        </div>
+        <div class="mb-3">
+          <h6>Content</h6>
+          <div id="reviewContent" class="border p-3 bg-light"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Grade (out of <span id="maxPoints">100</span>)</label>
+          <input type="number" class="form-control" id="gradeInput" min="0" max="100">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Feedback</label>
+          <textarea class="form-control" id="feedbackInput" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="submitReviewBtn">Submit Review</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Course Modal -->
+<div class="modal fade" id="editCourseModal" tabindex="-1" aria-labelledby="editCourseModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editCourseModalLabel">Edit Course</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editCourseForm">
+          <input type="hidden" id="editCourseId">
+          <div class="mb-3">
+            <label for="editCourseTitle" class="form-label">Title</label>
+            <input type="text" class="form-control" id="editCourseTitle" required>
+          </div>
+          <div class="mb-3">
+            <label for="editCourseDescription" class="form-label">Description</label>
+            <textarea class="form-control" id="editCourseDescription" rows="3" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="editCourseStartDate" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="editCourseStartDate">
+          </div>
+          <div class="mb-3">
+            <label for="editCourseCategory" class="form-label">Category</label>
+            <input type="text" class="form-control" id="editCourseCategory">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Video Links (one per line)</label>
+            <textarea class="form-control" id="editCourseVideos" rows="2" placeholder="Paste video URLs, one per line"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Upload Lecture Videos</label>
+            <input type="file" class="form-control" id="editCourseVideoFiles" multiple accept=".mp4,.webm,.avi,.mov">
+            <div class="form-text">You can upload up to 5 videos per course. Supported formats: mp4, webm, avi, mov.</div>
+          </div>
+          <div id="editCourseMessage" class="mb-2"></div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="config.js"></script>
+<script src="instructor.js"></script>
+<script>
+document.getElementById('logoutBtn').onclick = function() {
+    localStorage.clear();
+    window.location.href = 'login.html';
+};
+</script>
+</body>
+</html> 

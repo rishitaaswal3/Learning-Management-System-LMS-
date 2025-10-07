@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LMS - Student Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-2">
+      <div class="sidebar d-flex flex-column">
+        <h4 class="text-white mt-3 ms-3"><i class="bi bi-mortarboard"></i> LMS</h4>
+        <a href="#" class="active" data-section="dashboard"><i class="bi bi-house"></i> Dashboard</a>
+        <a href="#" data-section="courses"><i class="bi bi-book"></i> My Courses</a>
+        <a href="#" data-section="available-courses"><i class="bi bi-plus-circle"></i> Available Courses</a>
+        <a href="#" data-section="assignments"><i class="bi bi-journal-text"></i> Assignments</a>
+        <a href="#" data-section="calendar"><i class="bi bi-calendar-event"></i> Calendar</a>
+        <a href="#" data-section="settings"><i class="bi bi-gear"></i> Settings</a>
+        <a href="#" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        <a href="contact.html" class="btn btn-outline-primary mt-3 mx-3"><i class="bi bi-envelope"></i> Contact Admin</a>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-10 content">
+      <!-- Dashboard Section -->
+      <div id="dashboard" class="section active">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2><i class="bi bi-person"></i> Welcome, <span id="userName">Student</span></h2>
+          <div class="text-end">
+            <span class="badge bg-primary me-2">Student</span>
+            <span class="badge bg-info">Active</span>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5><i class="bi bi-book"></i> My Enrolled Courses</h5>
+                <div id="dashboardEnrolledCourses">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+                <div class="text-end mt-2">
+                  <a href="#" class="btn btn-outline-primary btn-sm" data-section="courses" onclick="showSection('courses')">View All</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5><i class="bi bi-plus-circle"></i> Available Courses</h5>
+                <div id="dashboardAvailableCourses">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+                <div class="text-end mt-2">
+                  <a href="#" class="btn btn-outline-primary btn-sm" data-section="available-courses" onclick="showSection('available-courses')">View All</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress and Stats -->
+        <div class="row mb-4">
+          <div class="col-md-4">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5><i class="bi bi-graph-up"></i> Overall Progress</h5>
+                <div class="progress mb-2">
+                  <div id="overallProgress" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                </div>
+                <small class="text-muted">Based on completed assignments</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5><i class="bi bi-clock"></i> Upcoming Deadlines</h5>
+                <div id="upcomingDeadlines">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5><i class="bi bi-calendar-check"></i> Next Live Class</h5>
+                <div id="nextClass">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5><i class="bi bi-activity"></i> Recent Activity</h5>
+                <div id="recentActivity" class="list-group list-group-flush">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Courses Section -->
+      <div id="courses" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-book"></i> My Courses</h3>
+        <div id="enrolledCourses" class="row">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Courses Section -->
+      <div id="available-courses" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-plus-circle"></i> Available Courses</h3>
+        <div id="availableCoursesList" class="row">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assignments Section -->
+      <div id="assignments" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-journal-text"></i> Assignments</h3>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="text" class="form-control" id="assignmentSearch" placeholder="Search assignments...">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <select class="form-select" id="assignmentFilter">
+              <option value="all">All Assignments</option>
+              <option value="pending">Pending</option>
+              <option value="submitted">Submitted</option>
+              <option value="graded">Graded</option>
+            </select>
+          </div>
+        </div>
+        <div id="assignmentsList">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forum Section -->
+      <!-- <div id="forum" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-chat-dots"></i> Community Forum</h3>
+        <div id="forumAnnouncements"></div>
+        <div id="forumTopics"></div>
+      </div> -->
+
+      <!-- View Topic Modal -->
+      <div class="modal fade" id="viewTopicModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="viewTopicTitle"></h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div id="viewTopicContent"></div>
+              <hr>
+              <h6>Replies</h6>
+              <div id="viewTopicReplies"></div>
+              <form id="replyForm" class="mt-3">
+                <textarea class="form-control mb-2" id="replyContent" rows="2" placeholder="Write a reply..." required></textarea>
+                <button type="submit" class="btn btn-primary btn-sm">Post Reply</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div id="settings" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-gear"></i> Settings</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5>Profile Settings</h5>
+                <form id="profileForm">
+                  <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="profileEmail">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Change Password</label>
+                    <input type="password" class="form-control mb-2" id="currentPassword" placeholder="Current Password">
+                    <input type="password" class="form-control mb-2" id="newPassword" placeholder="New Password">
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm New Password">
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5>Notification Settings</h5>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                  <label class="form-check-label">Email Notifications</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="assignmentReminders" checked>
+                  <label class="form-check-label">Assignment Reminders</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="courseUpdates" checked>
+                  <label class="form-check-label">Course Updates</label>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="forumNotifications" checked>
+                  <label class="form-check-label">Forum Notifications</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Section -->
+      <div id="calendar" class="section" style="display: none;">
+        <h3 class="mb-4"><i class="bi bi-calendar-event"></i> Academic Calendar</h3>
+        <div class="row">
+          <div class="col-md-3">
+            <div class="card shadow-sm mb-4">
+              <div class="card-body">
+                <h5>Upcoming Events</h5>
+                <div id="upcomingEvents" class="list-group list-group-flush mb-3">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#addEventModal">
+                  <i class="bi bi-plus-circle"></i> Add Event
+                </button>
+              </div>
+            </div>
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5>Filters</h5>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="showAssignments" checked>
+                  <label class="form-check-label" for="showAssignments">Assignments</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="showClasses" checked>
+                  <label class="form-check-label" for="showClasses">Classes</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="showExams" checked>
+                  <label class="form-check-label" for="showExams">Exams</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="showPersonal" checked>
+                  <label class="form-check-label" for="showPersonal">Personal</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-9">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <button class="btn btn-sm btn-outline-secondary" id="prevMonth"><i class="bi bi-chevron-left"></i></button>
+                  <h5 class="mb-0" id="currentMonthYear">May 2025</h5>
+                  <button class="btn btn-sm btn-outline-secondary" id="nextMonth"><i class="bi bi-chevron-right"></i></button>
+                </div>
+                <table class="table table-bordered text-center">
+                  <thead>
+                    <tr>
+                      <th>Sun</th>
+                      <th>Mon</th>
+                      <th>Tue</th>
+                      <th>Wed</th>
+                      <th>Thu</th>
+                      <th>Fri</th>
+                      <th>Sat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="calendarBody">
+                    <!-- Calendar will be generated by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New Topic Modal -->
+<div class="modal fade" id="newTopicModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">New Discussion Topic</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="newTopicForm">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" id="topicTitle" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Content</label>
+            <textarea class="form-control" id="topicContent" rows="4" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="topicCategory" required>
+              <option value="general">General</option>
+              <option value="course">Course Related</option>
+              <option value="assignment">Assignment Help</option>
+              <option value="technical">Technical</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="submitTopic">Post Topic</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Assignment Submission Modal -->
+<div class="modal fade" id="submitAssignmentModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Submit Assignment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="assignmentSubmissionForm">
+          <input type="hidden" id="assignmentId">
+          <div class="mb-3">
+            <label class="form-label">Assignment Title</label>
+            <input type="text" class="form-control" id="assignmentTitle" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <div id="assignmentDescription" class="form-control-plaintext"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Your Submission</label>
+            <textarea class="form-control" id="assignmentContent" rows="10" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Attachments</label>
+            <input type="file" class="form-control" id="assignmentFiles" multiple>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="submitAssignmentBtn">Submit Assignment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Event Modal -->
+<div class="modal fade" id="addEventModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add New Event</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="eventForm">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" id="eventTitle" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-control" id="eventDate" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Time</label>
+            <input type="time" class="form-control" id="eventTime">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Type</label>
+            <select class="form-select" id="eventType" required>
+              <option value="assignment">Assignment</option>
+              <option value="class">Class</option>
+              <option value="exam">Exam</option>
+              <option value="personal">Personal</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="eventDescription" rows="3"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveEventBtn">Save Event</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Event Details Modal -->
+<div class="modal fade" id="eventDetailsModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="eventDetailsTitle">Event Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="eventDetailsContent">
+        <!-- Event details will be populated here -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" id="deleteEventBtn">Delete</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Add cache-busting meta tags -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link href="index.global.min.css" rel="stylesheet" />
+<!-- Load configuration first -->
+<script src="config.js"></script>
+<!-- Load scripts with cache busting -->
+<script>
+  // Error handling for backend connectivity
+  window.addEventListener('error', function(e) {
+    if (e.message && e.message.includes('Failed to fetch')) {
+      alert('Cannot connect to the backend server. Redirecting to troubleshooting page...');
+      window.location.href = 'error.html';
+    }
+  });
+
+  // Force cache refresh with random parameter
+  const cacheBuster = Math.random().toString(36).substring(2);
+  document.write('<script src="student.js?v=' + cacheBuster + '"><\/script>');
+
+  document.getElementById('logoutBtn').onclick = function() {
+    localStorage.clear();
+    window.location.href = 'login.html';
+  };
+</script>
+</body>
+</html>

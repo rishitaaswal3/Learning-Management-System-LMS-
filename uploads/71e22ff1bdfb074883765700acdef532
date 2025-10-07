@@ -1,0 +1,90 @@
+# allocation and user role classes
+class AllocationMethod:
+    CONTIGUOUS = "Contiguous"
+    LINKED = "Linked"
+    INDEXED = "Indexed"
+
+class UserRole:
+    USER = "USER"
+    ADMIN = "ADMIN"
+
+current_user = {"username": "guest", "role": UserRole.USER}
+
+# File class
+class File:
+    def __init__(self, name, allocation, permissions):
+        self.name = name
+        self.start_block = random.randint(0, MAX_BLOCKS - 1)
+        self.block_count = random.randint(1, 5) if allocation == AllocationMethod.CONTIGUOUS else 1
+        self.permissions = permissions
+        self.allocation = allocation
+        self.content = ""
+        self.timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+# Directory class
+class Directory:
+    def __init__(self, name):
+        self.name = name
+        self.files = []
+        self.subdirectories = []
+        self.timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    def create_file(self, filename, allocation, permissions):
+        if len(self.files) >= MAX_FILES:
+            return "Error: Directory full."
+        if any(f.name == filename for f in self.files):
+            return "Error: File already exists."
+        self.files.append(File(filename, allocation, permissions))
+        return f"File '{filename}' created."
+
+    def delete_file(self, filename):
+        if current_user["role"] != UserRole.ADMIN:
+            return "Error: Only ADMIN can delete."
+        for file in self.files:
+            if file.name == filename:
+                if file.permissions == 0:
+                    return "Error: Read-Only file."
+                trash_dir.files.append(file)
+                self.files.remove(file)
+                return f"File '{filename}' moved to trash."
+        return "Error: File not found."
+
+    def create_subdirectory(self, dirname):
+        if len(self.subdirectories) >= MAX_DIRS:
+            return "Error: Directory limit reached."
+        if any(d.name == dirname for d in self.subdirectories):
+            return "Error: Directory already exists."
+        self.subdirectories.append(Directory(dirname))
+        return f"Directory '{dirname}' created."
+
+    def empty_trash(self):
+        if self.name == "Trash":
+            self.files.clear()
+            return "Trash is now empty."
+        return "Error: Not Trash directory."
+
+# Initial directory structure
+trash_dir = Directory("Trash")
+root_directories = [
+    Directory("Documents"),
+    Directory("Media"),
+    Directory("Projects"),
+    Directory("System"),
+    trash_dir
+]
+
+def find_directory(name):
+    for root in root_directories:
+        found = _find_directory_recursive(root, name)
+        if found:
+            return found
+    return None
+
+def _find_directory_recursive(current, name):
+    if current.name == name:
+        return current
+    for subdir in current.subdirectories:
+        found = _find_directory_recursive(subdir, name)
+        if found:
+            return found
+    return None

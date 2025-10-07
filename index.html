@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="3;url=login.html">
+  <title>LMS - Redirecting...</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f5f7fa;
+    }
+    .container {
+      text-align: center;
+      padding: 20px;
+      border-radius: 5px;
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Learning Management System</h1>
+    <p>Starting application...</p>
+    <p>If you are not redirected in a few seconds, <a href="login.html">click here</a>.</p>
+    <p>Having issues? Check the <a href="error.html">troubleshooting page</a>.</p>
+  </div>
+  <script>
+    // Check if the server is running
+    async function checkServerStatus() {
+      try {
+        // Try connecting to the backend first
+        const response = await fetch('http://localhost:3000/courses', {
+          mode: 'no-cors'
+        });
+        
+        // If no error was thrown, redirect to login
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1000);
+      } catch (error) {
+        console.error('Error checking server status:', error);
+        // Redirect to error page if backend is not responding
+        window.location.href = 'error.html';
+      }
+    }
+    
+    // Check connection on page load with a delay
+    setTimeout(() => {
+      checkServerStatus();
+    }, 1500);
+  </script>
+</body>
+</html> 

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coursue Dashboard</title>
+    <link rel="stylesheet" href="landing.css">
+    <!-- FontAwesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+  
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo"> <i class="fa-solid fa-graduation-cap"></i> Coursue</div>
+        <nav>
+          <ul>
+            <li><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+            <li><i class="fa-regular fa-envelope"></i> Inbox</li>
+            <li><i class="fa-solid fa-book-open"></i> Lesson</li>
+            <li><i class="fa-solid fa-list-check"></i> Task</li>
+            <li><i class="fa-solid fa-users"></i> Group</li>
+          </ul>
+        </nav>
+  
+        <h3>Friends</h3>
+        <div class="friends">
+          <p><i class="fa-solid fa-user"></i> Prashant (Software Dev)</p>
+          <p><i class="fa-solid fa-user"></i> Prashant (Software Dev)</p>
+        </div>
+  
+        <div class="settings">
+          <p><i class="fa-solid fa-gear"></i> Settings</p>
+          <p class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</p>
+        </div>
+      </aside>
+  
+      <!-- Main Content -->
+      <main class="main">
+        <div class="search">
+          <input type="text" placeholder="Search your course here...">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+  
+        <!-- Banner -->
+        <div class="banner">
+          <h2>Sharpen Your Skills With <br> Professional Online Courses</h2>
+          <button><i class="fa-solid fa-play"></i> Join Now</button>
+        </div>
+  
+        <!-- Courses -->
+        <h3>Continue Watching</h3>
+        <div class="courses">
+          <div class="course-card">
+            <img src="https://via.placeholder.com/200x100" alt="">
+            <p>Beginner's Guide to Frontend Development</p>
+          </div>
+          <div class="course-card">
+            <img src="https://via.placeholder.com/200x100" alt="">
+            <p>How to Create Online Courses</p>
+          </div>
+          <div class="course-card">
+            <img src="https://via.placeholder.com/200x100" alt="">
+            <p>Learn Software Development</p>
+          </div>
+        </div>
+  
+        <!-- Mentor Table -->
+        <h3>Your Mentor</h3>
+        <table>
+          <tr>
+            <th>Instructor</th>
+            <th>Course Type</th>
+            <th>Course Title</th>
+            <th>Actions</th>
+          </tr>
+          <tr>
+            <td>Prashant Kumar Singh</td>
+            <td>Frontend</td>
+            <td>Understanding Concept of React</td>
+            <td><button>Show Details</button></td>
+          </tr>
+        </table>
+      </main>
+  
+      <!-- Right Sidebar -->
+      <aside class="right-sidebar">
+        <div class="profile">
+          <img src="https://via.placeholder.com/100" alt="Profile">
+          <h3>Good Morning Prashant</h3>
+          <p>Continue Your Journey And Achieve Your Target</p>
+        </div>
+  
+        <!-- Chart -->
+        <div class="chart-container">
+          <canvas id="progressChart"></canvas>
+        </div>
+  
+        <!-- Mentor List -->
+        <div class="mentors">
+          <h3>Your Mentor</h3>
+          <p>Prashant Kumar Singh <button>Follow</button></p>
+          <p>Ravi Kumar <button>Follow</button></p>
+        </div>
+      </aside>
+    </div>
+  
+    <!-- Chart.js Script -->
+    <script>
+      const ctx = document.getElementById('progressChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+          datasets: [{
+            label: 'Progress',
+            data: [2, 4, 6, 3, 5],
+            backgroundColor: '#6c4dff',
+            borderRadius: 10
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    </script>
+  </body>
+  
+</html>

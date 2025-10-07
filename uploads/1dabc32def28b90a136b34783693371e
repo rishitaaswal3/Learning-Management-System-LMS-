@@ -1,0 +1,45 @@
+def search(self):
+    query = self.search_entry.get().lower()
+    self.tree.delete(*self.tree.get_children())
+    for root_dir in root_directories:
+        self.insert_directory("", root_dir, query if query else None)
+
+def empty_trash(self):
+    msg = trash_dir.empty_trash()
+    messagebox.showinfo("Empty Trash", msg)
+    self.refresh_tree()
+
+def create_file(self):
+    dir_name = simpledialog.askstring("Directory", "Directory to create file in:")
+    directory = find_directory(dir_name)
+    if not directory:
+        return messagebox.showerror("Error", "Directory not found.")
+    filename = simpledialog.askstring("File", "Enter file name:")
+    alloc = simpledialog.askstring("Allocation", "Contiguous / Linked / Indexed:")
+    try:
+        perm = int(simpledialog.askstring("Permission", "0 = RO, 1 = RW:"))
+    except:
+        return messagebox.showerror("Error", "Invalid permission.")
+    msg = directory.create_file(filename, alloc, perm)
+    messagebox.showinfo("Result", msg)
+    self.refresh_tree()
+
+def delete_file(self):
+    dir_name = simpledialog.askstring("Directory", "Directory to delete file from:")
+    directory = find_directory(dir_name)
+    if not directory:
+        return messagebox.showerror("Error", "Directory not found.")
+    filename = simpledialog.askstring("File", "Enter file name to delete:")
+    msg = directory.delete_file(filename)
+    messagebox.showinfo("Result", msg)
+    self.refresh_tree()
+
+def create_directory(self):
+    parent = simpledialog.askstring("Parent Directory", "Enter parent directory name:")
+    directory = find_directory(parent)
+    if not directory:
+        return messagebox.showerror("Error", "Parent directory not found.")
+    dirname = simpledialog.askstring("New Directory", "Enter new directory name:")
+    msg = directory.create_subdirectory(dirname)
+    messagebox.showinfo("Result", msg)
+    self.refresh_tree()
